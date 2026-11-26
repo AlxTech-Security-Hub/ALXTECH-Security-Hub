@@ -1,0 +1,158 @@
+
+.alx-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(244, 248, 229, 0.96);
+  backdrop-filter: blur(9px);
+}
+
+.alx-loader-content {
+  width: min(100%, 360px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: alx-loader-appear 3s ease both;
+}
+
+.alx-loader-logo {
+  width: 105px;
+  height: 105px;
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(40, 22, 9, 0.10);
+  animation: alx-loader-float 5s ease-in-out infinite;
+}
+
+.alx-loader-logo img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+
+.alx-loader-ring {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  margin-top: 27px;
+}
+
+.alx-loader-ring span {
+  position: absolute;
+  inset: 0;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  animation: alx-loader-spin 1.2s linear infinite;
+}
+
+.alx-loader-ring span:nth-child(1) {
+  border-top-color: #ad3d00;
+}
+
+.alx-loader-ring span:nth-child(2) {
+  inset: 7px;
+  border-right-color: #6d873c;
+  animation-duration: 5s;
+  animation-direction: reverse;
+}
+
+.alx-loader-ring span:nth-child(3) {
+  inset: 14px;
+  border-bottom-color: #281609;
+  animation-duration: 4s;
+}
+
+.alx-loader-content h2 {
+  margin: 19px 0 5px;
+  color: #281609;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.alx-loader-content h2 span {
+  color: #ad3d00;
+}
+
+.alx-loader-message {
+  margin: 7px 0 20px;
+  color: #746b60;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.alx-loader-progress {
+  width: 190px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #dce4cf;
+}
+
+.alx-loader-progress span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6d873c, #ad3d00);
+  animation: alx-loader-progress 1.4s ease-in-out infinite;
+}
+
+.alx-loader-caption {
+  margin-top: 19px;
+  color: #8b806f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+@keyframes alx-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes alx-loader-progress {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes alx-loader-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes alx-loader-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alx-loader-content,
+  .alx-loader-logo,
+  .alx-loader-ring span,
+  .alx-loader-progress span {
+    animation: none;
+  }
+}

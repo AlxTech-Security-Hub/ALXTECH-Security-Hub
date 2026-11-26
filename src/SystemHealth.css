@@ -1,0 +1,150 @@
+
+/* SYSTEM HEALTH PAGE */
+
+.system-health {
+  width: 100%;
+  padding: 24px;
+  color: #493322;
+}
+
+.system-health .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.system-health .page-header h2 {
+  font-size: 27px;
+  margin: 0 0 8px;
+  color: #493322;
+}
+
+.system-health .page-header p {
+  color: #887565;
+  margin: 0;
+}
+
+.system-health .refresh-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #a5bd8b;
+  color: #26351f;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.system-health .refresh-button:hover {
+  background: #91aa76;
+}
+
+.system-health .refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.system-health .health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.system-health .health-card {
+  background: #fff;
+  border: 1px solid #eee5d9;
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 5px 18px rgba(73, 51, 34, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.system-health .health-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 24px rgba(73, 51, 34, 0.1);
+}
+
+.system-health .health-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #edf3e6;
+  color: #607c49;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.system-health .health-card p {
+  color: #8b7969;
+  font-size: 13px;
+  margin: 0 0 7px;
+}
+
+.system-health .health-card h3 {
+  color: #493322;
+  font-size: 21px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.system-health .health-status {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #edf5e9;
+  border: 1px solid #d8e8cd;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #426b36;
+}
+
+.system-health .health-status h3 {
+  margin: 0 0 5px;
+  font-size: 17px;
+}
+
+.system-health .health-status p {
+  margin: 0;
+  font-size: 13px;
+  color: #718469;
+}
+
+.system-health .health-error {
+  background: #fff0ed;
+  border: 1px solid #f2c9c0;
+  color: #a13d2b;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.system-health .health-loading {
+  padding: 25px;
+  text-align: center;
+  color: #887565;
+}
+
+@media (max-width: 600px) {
+  .system-health {
+    padding: 14px;
+  }
+
+  .system-health .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .system-health .health-grid {
+    grid-template-columns: 1fr;
+  }
+}
