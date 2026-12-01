@@ -53,9 +53,12 @@ function App() {
     message: ''
   });
 
-  if (window.location.pathname === '/admin') {
-    return <AdminDashboard />;
-  }
+ if (
+  window.location.pathname === '/admin' ||
+  window.location.pathname === '/admin-login'
+) {
+  return <AdminDashboard />;
+}
 
   async function handleContactSubmit(event) {
     event.preventDefault();
