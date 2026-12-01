@@ -18,7 +18,7 @@ import AdminLogin from './AdminLogin';
 import Loader from './Loader';
 import './AdminDashboard.css';
 
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'https://alxtech-security-hub-r5fs.onrender.com/api';
 
 const menuItems = [
   { name: 'Activity Logs', icon: Activity },
